@@ -4,7 +4,7 @@ Ultimo aggiornamento: 05/11/2026, versione dell'app 2.63.0. Se qualcosa qui non 
 
 ## In una frase
 
-Orto AI è una PWA statica (nessun build, moduli ES, IndexedDB) per chi fa l'orto in Italia. Online: https://claudiomannoni.github.io/orto/ (GitHub Pages, ramo `main`, ogni push pubblica). Repo: `claudiomannoni/orto`; in locale `C:\Users\pcgameluigi\orto`. Regole del progetto in `CLAUDE.md` e `BRIEF.md`.
+Orto AI è una PWA statica (nessun build, moduli ES, IndexedDB) per chi fa l'orto in Italia. Online: https://claudiomannoni.github.io/orto/ (GitHub Pages, ramo `main`, ogni push pubblica). Repo: `claudiomannoni/orto`; in locale la cartella `orto`. Regole del progetto in `CLAUDE.md` e `BRIEF.md`.
 
 ## Come si lavora (5 comandi)
 
@@ -22,7 +22,7 @@ Regole che non si dimenticano:
 - A ogni modifica aumenta `APP_VERSIONE` in `js/versione.js`, poi `node scripts/aggiorna-cache.mjs` (scrive nome della cache e elenco file in `sw.js`). Senza, il telefono resta sulla versione vecchia.
 - Frasi solo in `i18n/it.json` (chiavi piatte, `{param}`, plurali `.uno/.altri`); contenuti in `data/it/*.json`. Niente italiano nel codice.
 - Niente emoji, niente invenzioni: ogni dato di contenuto ha fonte e grado di certezza (`alta | media | bassa`, «da verificare»).
-- Commit e push a ogni passo concluso con tutti i test verdi. Identità: `git -c user.name="Claudio Mannoni" -c user.email="claudiooo19190@gmail.com"` e riga `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+- Commit e push a ogni passo concluso con tutti i test verdi. Identità: `git -c user.name="Claudio Mannoni" -c user.email="<email-di-claudio>"` e riga `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 - Dopo i test: `git checkout -- tests/schermate` (gli screenshot non vanno committati; `prova-tutto.mjs` lo fa da solo).
 - Per provare un altro giorno: `?oggi=AAAA-MM-GG` nell'indirizzo.
 - Chiave Gemini: la mette l'utente nell'app, resta sul telefono. Mai in un file.
@@ -53,11 +53,11 @@ Usare per primo chi consuma meno crediti (OpenCode, gratis): codice semplice e d
 ## Organizzazione del lavoro (team)
 
 - **Claude** = direttore: decide, controlla ogni cosa prima di dire «fatto», pubblica, scrive la mail di aggiornamento.
-- **Codex** (`codex exec` in un worktree): dati e contenuti con fonti. Script: `C:\Users\pcgameluigi\CERVELLO\agenti\lancia-codex.ps1 <cartella> <prompt.md> <log>`; prompt in `CERVELLO/agenti/log/`. Non fa git: il commit lo fa Claude. Va sempre verificato (accenti persi, fonti dubbie).
+- **Codex** (`codex exec` in un worktree): dati e contenuti con fonti. Script: `..\CERVELLO\agenti\lancia-codex.ps1 <cartella> <prompt.md> <log>`; prompt in `CERVELLO/agenti/log/`. Non fa git: il commit lo fa Claude. Va sempre verificato (accenti persi, fonti dubbie).
 - **OpenCode** (gratis, `opencode2.cmd run --auto -m opencode/big-pickle`): codice semplice e delimitato, un compito per volta, sempre da controllare il diff. Mai dati privati.
 - **Kilo Code** (gratis, senza login, `kilo.cmd`): alternativa a OpenCode quando questo è fermo. Provati bene: `kilo/nvidia/nemotron-3-ultra-550b-a55b:free` (~80 s), `kilo/kilo-auto/free` e `kilo/cohere/north-mini-code:free` (~1,5 min). Comando: dal worktree, con il file del compito copiato DENTRO la cartella come `compito.md` (da non committare): `kilo.cmd run "Esegui il compito del file allegato." --auto -m kilo/<modello> -f compito.md *> <log>` (il messaggio va PRIMA di `-f`). Registro dei voti degli agenti: `CERVELLO/agenti/voti-agenti.md`.
 - **Perplexity** (solo modalità «Ricerca», tramite la sessione «Progetto Cervello orchestrazione»): ricerche di fonti. «Computer» consuma crediti: no senza sì di Claudio.
-- Crediti come un'unica fonte, con parsimonia. Il cervello (`C:\Users\pcgameluigi\CERVELLO`, wiki Obsidian) è in sola lettura da questo progetto; la scheda del progetto è `CERVELLO/wiki/progetti/orto-ai.md`.
+- Crediti come un'unica fonte, con parsimonia. Il cervello (`..\CERVELLO`, wiki Obsidian) è in sola lettura da questo progetto; la scheda del progetto è `CERVELLO/wiki/progetti/orto-ai.md`.
 - Mail di aggiornamento: dal 01/11/2026 UNA sola al giorno alle 7:00, la manda la sessione «Progetto Cervello orchestrazione»; da qui non se ne mandano altre. Tenere aggiornati ROADMAP.md e questo file per il riepilogo.
 
 ## Da fare / idee (in ordine di valore)

@@ -7,6 +7,6 @@ await page.evaluate(() => new Promise((ok) => { const r = indexedDB.open('orto')
   tx.oncomplete = () => { d.close(); ok(); }; }; }));
 for (const r of ['oggi', 'colture', 'pianta?id=b', 'dottore', 'impara']) {
   await page.goto(`http://localhost:8101/?oggi=2026-11-02#/${r}`); await page.reload(); await page.waitForTimeout(900);
-  await page.screenshot({ path: `C:/Users/pcgameluigi/audit/${r.split('?')[0]}.png`, fullPage: true });
+  await page.screenshot({ path: `./audit/${r.split('?')[0]}.png`, fullPage: true });
 }
 await b.close();

@@ -14,6 +14,10 @@ Cos'è e dove va: `BRIEF.md`. Fasi: `ROADMAP.md`. Formato dei dati: `docs/schema
 - Impostazioni: zona climatica, metodo, esperienza, chiave Gemini (resta sul telefono, mai nel backup).
 - Installabile su Android e funzionante offline.
 
+## Chi l'ha fatta
+
+Progetto di Claudio Mannoni, Roma. Ho deciso cosa deve fare l'app, le regole e le priorità, e il codice è stato scritto con l'aiuto di assistenti IA (Claude e Codex). Ogni modifica passa da prove automatiche (`tests/`) e da una verifica sul telefono. Lo faccio per imparare a leggere, provare e correggere il codice; sto seguendo il corso "Specialista Tecnico: Help Desk Informatico".
+
 ## Struttura
 
     index.html              pagina unica
